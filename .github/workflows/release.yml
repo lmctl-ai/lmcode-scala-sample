@@ -53,7 +53,7 @@ jobs:
         env:
           RUN_NATIVE: '1'
         run: |
-          lmscript --no-preflight test.lms
+          lmscript test.lms
           [[ "$('build/lmcode-scala-sample${{ matrix.ext }}' --version | tr -d '\r')" == "lmcode-scala-sample $SAMPLE_VERSION" ]]
           mkdir -p dist
           cp 'build/lmcode-scala-sample${{ matrix.ext }}' 'dist/lmcode-scala-sample-${{ matrix.label }}${{ matrix.ext }}'

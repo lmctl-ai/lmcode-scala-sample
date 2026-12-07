@@ -9,6 +9,10 @@ import tempfile
 
 root = Path(__file__).resolve().parents[1]
 host = str(Path(sys.argv[1]).resolve())
+host_command = [host]
+if os.name == "nt" and not Path(host).suffix:
+    # bin/lmcode-scala-sample is a POSIX shell launcher; run the same JVM command directly.
+    host_command = ["java", "-cp", (root / "target/runtime-classpath.txt").read_text().strip(), "shop.Main"]
 program = (root / "sample-suite/bytecode/014-ledger-methods.dslb").resolve()
 expected_real = (root / "sample-suite/expected/014-ledger-methods.out").read_bytes()
 with tempfile.TemporaryDirectory(prefix="lmcode-jvm-dry-") as tmp:
@@ -24,7 +28,7 @@ with tempfile.TemporaryDirectory(prefix="lmcode-jvm-dry-") as tmp:
             "parts": [{"index": 0, "file": str(program)}],
         }), encoding="utf-8")
         env = dict(os.environ, LMCODE_INVOCATION_FILE=str(manifest), LMCODE_H6_SENTINEL=str(sentinel))
-        result = subprocess.run([host, "--lmcode", str(program)], capture_output=True, env=env)
+        result = subprocess.run([*host_command, "--lmcode", str(program)], capture_output=True, env=env)
         if result.returncode != 0 or result.stderr:
             raise AssertionError((dry, result.returncode, result.stdout, result.stderr))
         lines = result.stdout.splitlines()
