@@ -2,6 +2,13 @@
 
 Scala 3 host sample for the shared lmcode shop corpus (Java 21 `io.lmctl.lmcode` SDK vendored unchanged in `vendor/lmcode-java`). Not an interpreter.
 
+## Relationships
+
+```repo-map
+repo: lmctl-ai/lmcode-scala-sample
+depends_on: lmctl-ai/lmcode-java
+```
+
 ## Start here
 
 - Read `durable-memory/index.md` first (overview, build/test, status).
